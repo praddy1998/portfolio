@@ -1,0 +1,31 @@
+name: Deploy site to AWS
+
+# Manual only while the site is hosted on GitHub Pages; add the push trigger back after `terraform apply`
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write # OIDC token for AWS
+  contents: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Upload to S3
+        run: aws s3 sync site/ "s3://${{ vars.S3_BUCKET }}" --delete
+
+      # "/*" counts as one path; the first 1,000 invalidation paths each month are free
+      - name: Invalidate CloudFront cache
+        run: aws cloudfront create-invalidation --distribution-id "${{ vars.CF_DISTRIBUTION_ID }}" --paths "/*"
