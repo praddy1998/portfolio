@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pradhumn Agrahari · MLOps Engineer</title>
-<meta name="description" content="MLOps and DevOps engineer with 6 years across AWS, Azure, Kubernetes, Terraform, SageMaker, MLflow and Databricks.">
+<meta name="description" content="MLOps engineer with 6 years building production ML platforms on AWS and Azure: SageMaker, Kubeflow, KServe, Katib, MLflow, Databricks, Terraform.">
 <meta property="og:title" content="Pradhumn Agrahari · MLOps Engineer">
-<meta property="og:description" content="6 years of DevOps, SRE and MLOps: multi-region AWS, SageMaker, MLflow, Kubernetes, Terraform.">
+<meta property="og:description" content="Multi-region ML inference with 53-second automated failover, ~60% lower hosting cost on SageMaker, Kubeflow and KServe on Kubernetes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -69,6 +69,7 @@ section > .wrap > h2 { font-size: 32px; margin: 6px 0 28px; }
 .log .org { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
 .log ul { margin: 0; padding-left: 18px; }
 .log ul li { margin: 4px 0; max-width: 70ch; }
+.log code { font-family: var(--mono); font-size: .88em; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding: 0; list-style: none; }
 .tags li { font-family: var(--mono); font-size: 12px; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
 
@@ -122,7 +123,7 @@ footer code { font-family: var(--mono); font-size: 13px; }
   <p class="label">MLOps · DevOps · SRE</p>
   <h1>Pradhumn Agrahari</h1>
   <p class="role">MLOps Engineer who builds the platform models run on.</p>
-  <p>Six years taking systems from data center to cloud and from notebook to production. I design multi-region AWS and Azure foundations in Terraform, ship models on SageMaker and MLflow, and keep them observable on Kubernetes.</p>
+  <p>Six years building production ML platforms and CI/CD/CT automation on AWS and Azure. I designed a multi-region inference platform with 53-second automated failover, cut inference hosting cost about 60% with SageMaker multi-model endpoints, and run Kubeflow, KServe, Katib, MLflow and Databricks workloads, including GPU training and drift monitoring.</p>
   <div class="cta">
     <a class="btn primary" href="mailto:pradhumn.agrahari1998@gmail.com">Email me</a>
     <button class="btn ghost copy-email" type="button">Copy email</button>
@@ -132,10 +133,10 @@ footer code { font-family: var(--mono); font-size: 13px; }
 
 <div class="wrap">
   <div class="board" aria-label="Highlights">
-    <div><strong>3 min</strong><span>RTO for automated cross-region failover</span></div>
-    <div><strong>100+</strong><span>airline stations on infra I maintain</span></div>
-    <div><strong>3M</strong><span>consumers on a platform I ran as SRE</span></div>
-    <div><strong>−40%</strong><span>infrastructure cost after CI/CD rebuild</span></div>
+    <div><strong>53 s</strong><span>automated regional failover, down from ~60 min manual</span></div>
+    <div><strong>−60%</strong><span>inference hosting cost: 8 models on 3 SageMaker endpoints</span></div>
+    <div><strong>100+</strong><span>airport stations served by the inference platform</span></div>
+    <div><strong>3M</strong><span>users on a platform I ran as SRE</span></div>
   </div>
 </div>
 
@@ -147,15 +148,17 @@ footer code { font-family: var(--mono); font-size: 13px; }
     <li>
       <div><div class="when">May 2024 – now</div><span class="status live">running</span></div>
       <div>
-        <h3>DevOps / MLOps Engineer · airline flight management</h3>
-        <p class="org">Optym · flight management software for Southwest Airlines, 100+ stations</p>
+        <h3>MLOps Engineer · airline flight management</h3>
+        <p class="org">Optym · flight management platform for Southwest Airlines, 100+ airport stations</p>
         <ul>
-          <li>Own the Terraform foundation for backend, optimization engine and ML models across multiple regions, with security scans and linting in the pipeline.</li>
-          <li>Deployed ML models on SageMaker multi-model endpoints, exposed through AWS AppSync.</li>
-          <li>Orchestrated disaster recovery for the whole application with automated region switch and an RTO of 3 minutes.</li>
-          <li>Maintain Python Lambdas for health checks and proxies to internal ALBs; Lambda@Edge on CloudFront.</li>
+          <li>Built a multi-region ML inference platform on AWS (us-east-1, us-west-2): one Terraform deployment-strategy setting with <code>for_each</code> provisions identical stacks in both regions across dev, qa and prod, with security scanning and linting.</li>
+          <li>Cut inference hosting cost about 60% by consolidating 8 models onto 3 SageMaker multi-model endpoints, exposed through AppSync with automated deployment pipelines.</li>
+          <li>Cut regional failover from ~60 minutes of manual work to 53 seconds, fully automated (3-minute RTO): CloudFront and Lambda@Edge latency-based router, 10-second canary probes, CloudWatch alarms, Python Lambda ALB health checks and proxy routing.</li>
+          <li>Built a reusable Terraform observability module (alarms and dashboards in both regions) that discovers resources at deploy time via SSM, remote state and the tagging API; added log-based SageMaker error metrics and removed false alarms.</li>
+          <li>Added test and CI/CD gates: <code>terraform test</code> with mocked providers, pytest post-deploy audits, tflint, pre-commit, plan and deploy stages.</li>
+          <li>Connected alarms to the enterprise incident pipeline (SNS, SQS, Step Functions, ServiceNow) with severity-based routing and automatic clear events.</li>
         </ul>
-        <ul class="tags"><li>SageMaker</li><li>Terraform</li><li>ECS</li><li>ECR</li><li>CloudFront</li><li>Lambda@Edge</li><li>Route 53</li><li>Python</li></ul>
+        <ul class="tags"><li>SageMaker</li><li>Terraform</li><li>AppSync</li><li>CloudFront</li><li>Lambda@Edge</li><li>CloudWatch</li><li>Step Functions</li><li>Python</li></ul>
       </div>
     </li>
     <li>
@@ -164,13 +167,12 @@ footer code { font-family: var(--mono); font-size: 13px; }
         <h3>MLOps Engineer · LiveHaul AI assistant</h3>
         <p class="org">Optym · FTL and LTL planning for the US trucking industry</p>
         <ul>
-          <li>Built the full infrastructure for the chatbot on Azure Databricks with Terraform.</li>
-          <li>Set up a Delta Live Tables ingestion pipeline and gateway that keep Unity Catalog in sync.</li>
-          <li>Deployed models and apps through GitHub Actions workflows.</li>
-          <li>Stood up a complete dev environment on Kubernetes with open-source alternatives (see case study).</li>
-          <li>Implemented MLflow tracing, production scorers and user feedback loops in Python.</li>
+          <li>Provisioned the Azure Databricks platform with Terraform for trucking analytics and generative AI chatbot applications.</li>
+          <li>Built data ingestion and ML pipelines with Delta Live Tables and Unity Catalog, orchestrated with Airflow and Dagster: preprocessing, governance and real-time model syncing.</li>
+          <li>Automated CI/CD/CT for ML models with GitHub Actions and Kubeflow on Kubernetes; ran GPU training and inference, served models with KServe and tuned hyperparameters with Katib.</li>
+          <li>Implemented ML observability in Python: MLflow tracing, automated production scorers, human-in-the-loop feedback, and data and model drift monitoring with Evidently AI.</li>
         </ul>
-        <ul class="tags"><li>Azure</li><li>Databricks</li><li>MLflow</li><li>Unity Catalog</li><li>Dagster</li><li>Fivetran</li><li>Python</li></ul>
+        <ul class="tags"><li>Azure Databricks</li><li>Kubeflow</li><li>KServe</li><li>Katib</li><li>MLflow</li><li>Airflow</li><li>Dagster</li><li>Evidently AI</li></ul>
       </div>
     </li>
     <li>
@@ -179,7 +181,7 @@ footer code { font-family: var(--mono); font-size: 13px; }
         <h3>DevOps / SRE · B2C sports management platform</h3>
         <p class="org">Talentica Software · 3 million users: students, coaches, assessors, admins</p>
         <ul>
-          <li>Built GitHub Actions CI/CD for multiple microservices: 40% lower infrastructure cost, 30% higher reliability.</li>
+          <li>Built a Terraform cloud foundation and GitHub Actions CI/CD for multiple microservices: 40% lower infrastructure cost, 30% higher reliability.</li>
           <li>Versioned packages with one-click rollback: deployment time down 60%, deployment frequency doubled.</li>
           <li>Monitored EKS services with Loki and Grafana alerts: 20% better efficiency, 25% less downtime.</li>
         </ul>
@@ -189,11 +191,11 @@ footer code { font-family: var(--mono); font-size: 13px; }
     <li>
       <div><div class="when">Nov 2022 – Sep 2023</div><span class="status">completed</span></div>
       <div>
-        <h3>Cloud Engineer · property management product</h3>
+        <h3>DevOps / SRE · property management product</h3>
         <p class="org">Talentica Software · client Mynd Management</p>
         <ul>
           <li>Reworked the AWS estate for SOC certification: instances and containers moved to private subnets behind Systems Manager, databases encrypted and made private, server-side encryption on EBS and S3.</li>
-          <li>Made Jenkins highly available with dynamic agents, handling 3× load during hotfixes and releases.</li>
+          <li>Made Jenkins highly available with dynamic agents, handling 300% more load during hotfixes; secured GitHub access with deploy keys.</li>
           <li>Right-sized resources for cost; Prometheus and Grafana for EKS; Cypress end-to-end tests for QA.</li>
         </ul>
         <ul class="tags"><li>ECS</li><li>EKS</li><li>RDS</li><li>CloudFront</li><li>Jenkins</li><li>Prometheus</li><li>Cypress</li></ul>
@@ -240,15 +242,13 @@ footer code { font-family: var(--mono); font-size: 13px; }
   <p class="label">Toolbox</p>
   <h2>Skills</h2>
   <div class="skills">
-    <div><h3>Cloud</h3><p>AWS: SageMaker, VPC, EKS, EC2, ECS, S3, EFS, ELB, Auto Scaling, EBS, API Gateway, CloudFront, Lambda, Route 53. Azure.</p></div>
-    <div><h3>MLOps</h3><p>SageMaker, MLflow 3, Azure Databricks, Unity Catalog</p></div>
-    <div><h3>Containers</h3><p>Kubernetes, EKS, AKS, Docker</p></div>
-    <div><h3>Infrastructure as code</h3><p>Terraform, CloudFormation</p></div>
-    <div><h3>CI/CD</h3><p>GitHub Actions, Jenkins, GitLab, Azure DevOps</p></div>
+    <div><h3>MLOps</h3><p>SageMaker, Kubeflow, KServe, Katib, MLflow 3 (tracing, model registry), Azure Databricks (Delta Live Tables, Unity Catalog), Airflow, Dagster, Fivetran, GPU workloads, Evidently AI drift monitoring</p></div>
+    <div><h3>Cloud</h3><p>AWS: SageMaker, EKS, ECS, ECR, EC2, S3, EFS, EBS, VPC, ALB, API Gateway, AppSync, CloudFront, Lambda, Lambda@Edge, Route 53, RDS, SNS, SQS, Step Functions, SSM, CloudWatch. Azure.</p></div>
+    <div><h3>Platform and IaC</h3><p>Kubernetes, Docker, Terraform (terraform test, tflint), CloudFormation</p></div>
+    <div><h3>CI/CD</h3><p>GitHub Actions, Jenkins, GitLab, Azure DevOps, Maven, pre-commit</p></div>
     <div><h3>Observability</h3><p>Prometheus, Grafana, Loki, CloudWatch</p></div>
-    <div><h3>Languages</h3><p>Python, Bash</p></div>
-    <div><h3>Databases</h3><p>PostgreSQL, MySQL, MongoDB, DynamoDB</p></div>
-    <div><h3>Systems</h3><p>Linux, Apache Tomcat, Git, Jira</p></div>
+    <div><h3>Languages and tools</h3><p>Python, pytest, Bash, Groovy, Git, Jira, Cypress, Linux</p></div>
+    <div><h3>Databases</h3><p>MySQL, PostgreSQL, MongoDB, DynamoDB</p></div>
   </div>
 </div>
 </section>
