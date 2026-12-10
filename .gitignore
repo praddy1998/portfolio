@@ -3,3 +3,4 @@
 *.tfstate.*
 *.tfvars
 .DS_Store
+_site/

@@ -1,0 +1,17 @@
+---
+layout: default
+title: Blog
+description: "Notes on MLOps platforms: Kubernetes, Kubeflow, KServe, SageMaker, Terraform and observability."
+---
+<div class="wrap page-head">
+  <p class="label">Blog</p>
+  <h1>Notes from the platform</h1>
+  <p class="lede">Short write-ups on running ML in production: what worked, what broke, and the commands that fixed it.</p>
+</div>
+<div class="wrap" style="padding-bottom: 64px">
+  <ul class="posts">
+    {%- for p in site.posts %}
+    <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><p>{{ p.date | date: "%-d %b %Y" }} · {{ p.summary }}</p></li>
+    {%- endfor %}
+  </ul>
+</div>

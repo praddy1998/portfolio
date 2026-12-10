@@ -1,0 +1,23 @@
+---
+layout: default
+title: Case studies
+description: "How production ML platform work turned into measurable results: failover, inference cost, and LLM agent delivery."
+---
+<div class="wrap page-head">
+  <p class="label">Case studies</p>
+  <h1>How the numbers happened</h1>
+  <p class="lede">The problem, what I built, and what changed, for the work behind the numbers on my resume.</p>
+</div>
+<div class="wrap" style="padding-bottom: 64px">
+  <div class="cards">
+    {%- assign studies = site.case_studies | sort: "order" %}
+    {%- for c in studies %}
+    <a class="card" href="{{ c.url | relative_url }}">
+      <span class="label">{{ c.context }}</span>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.summary }}</p>
+      {% if c.metric %}<span class="metric">{{ c.metric }}</span>{% endif %}
+    </a>
+    {%- endfor %}
+  </div>
+</div>

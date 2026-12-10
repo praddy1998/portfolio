@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{%- if page.collection == "case_studies" %}{% assign section = "Case study" %}{% assign back_url = "/case-studies/" %}{% assign back_label = "All case studies" %}
+{%- else %}{% assign section = "Blog" %}{% assign back_url = "/blog/" %}{% assign back_label = "All posts" %}{% endif %}
+<article>
+  <div class="wrap page-head">
+    <a class="back" href="{{ back_url | relative_url }}">← {{ back_label }}</a>
+    <p class="label" style="margin-top: 20px">{{ section }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+    <p class="meta">
+      {%- if page.collection == "posts" %}{{ page.date | date: "%-d %B %Y" }}{% endif %}
+      {%- if page.context %}{{ page.context }}{% endif %}
+      {%- if page.stack %} · {{ page.stack | join: ", " }}{% endif %}
+    </p>
+  </div>
+  <div class="wrap">
+    <div class="prose">
+{{ content }}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,15 @@
+title: Pradhumn Agrahari
+description: MLOps engineer with 6 years building production ML platforms on AWS and Azure.
+email: pradhumn.agrahari1998@gmail.com
+linkedin: https://www.linkedin.com/in/pradhumn-agrahari
+baseurl: /portfolio
+url: https://praddy1998.github.io
+
+permalink: /blog/:title/
+collections:
+  case_studies:
+    output: true
+    permalink: /case-studies/:name/
+
+markdown: kramdown
+exclude: [README.md]
